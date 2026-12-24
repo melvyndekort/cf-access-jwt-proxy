@@ -46,6 +46,13 @@ sent on the wire is discarded, not merged.
 `GET /healthz` always returns `200 ok` with no auth required, for container
 health checks / monitoring.
 
+`GET /upstream-health` is forwarded to `UPSTREAM` with **no JWT check and no
+identity header set** — it exists so a monitoring tool can confirm the real
+origin is alive without needing network access to it directly, and without
+granting any identity (an unauthenticated hit just gets whatever the origin
+itself serves to an anonymous visitor, e.g. a login page). Only expose this
+proxy on a network where that's an acceptable trade-off for your origin.
+
 ## Usage
 
 ```
