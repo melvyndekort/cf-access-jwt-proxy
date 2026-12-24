@@ -13,6 +13,7 @@
 			issuer_whitelist    {$CF_ACCESS_TEAM_DOMAIN}
 			audience_whitelist  {$CF_ACCESS_AUD}
 			user_claims         email
+			from_header         Cf-Access-Jwt-Assertion
 		}
 
 		reverse_proxy {$UPSTREAM} {
