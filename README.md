@@ -1,0 +1,2 @@
+# cf-access-jwt-proxy
+Caddy-based reverse proxy that verifies Cloudflare Access JWTs (Cf-Access-Jwt-Assertion) before forwarding to the origin
